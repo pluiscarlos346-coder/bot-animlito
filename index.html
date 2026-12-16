@@ -3,249 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bot Pronósticos Pro - Animalitos</title>
+  <title>Bot Pronósticos Pro - En Vivo</title>
   <style>
     :root {
-      --bg-dark: #0b111e;
-      --card-bg: #131c31;
-      --accent-cyan: #00f0ff;
-      --accent-green: #00e676;
-      --accent-orange: #ff9100;
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
+      --bg-dark: #0b111e; --card-bg: #131c31; --accent-cyan: #00f0ff;
+      --accent-green: #00e676; --accent-orange: #ff9100;
+      --text-main: #e2e8f0; --text-muted: #94a3b8;
       --border-glow: rgba(0, 240, 255, 0.25);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-main); padding: 14px; }
-    .header-bar {
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg-dark); color: var(--text-main); padding: 14px; }
+    .header-bar, .section-box {
       background: var(--card-bg); border: 1px solid var(--border-glow);
-      border-radius: 12px; padding: 14px; margin-bottom: 16px;
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.08);
+      border-radius: 12px; padding: 14px; margin-bottom: 14px;
     }
-    .header-title { font-size: 1.1rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .header-title { font-size: 1.05rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 10px; }
+    .controls, .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     select, input, button {
       width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2d3b55;
-      background: #0f172a; color: #fff; font-size: 0.95rem;
+      background: #0f172a; color: #fff; font-size: 0.9rem;
     }
-    button.btn-calc {
-      grid-column: span 2; background: linear-gradient(90deg, #00c6ff, #0072ff);
-      border: none; font-weight: bold; cursor: pointer; margin-top: 4px;
-    }
-    .section-box {
-      background: var(--card-bg); border: 1px solid #1e293b; border-radius: 12px;
-      padding: 14px; margin-bottom: 14px;
-    }
-    .section-title { font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 10px; font-weight: 600; display: flex; justify-content: space-between; }
+    .btn-calc { grid-column: span 2; background: linear-gradient(90deg, #00c6ff, #0072ff); border: none; font-weight: bold; }
+    .section-title { font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 10px; font-weight: 600; display: flex; justify-content: space-between; }
     .top5-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .animal-card {
-      background: #0f172a; border: 1px solid var(--border-glow); border-radius: 8px;
-      padding: 8px 4px; text-align: center;
-    }
-    .animal-num { font-size: 1.2rem; font-weight: 800; color: var(--accent-green); }
-    .animal-name { font-size: 0.7rem; color: var(--text-main); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .animal-tag { font-size: 0.62rem; color: var(--accent-orange); margin-top: 3px; }
-    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 7px 0; border-bottom: 1px solid #1e293b; font-size: 0.85rem;
-    }
-    .stat-row:last-child { border-bottom: none; }
-    .badge { background: rgba(0, 240, 255, 0.15); color: var(--accent-cyan); padding: 2px 7px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
-    .badge-hot { background: rgba(255, 145, 0, 0.15); color: var(--accent-orange); }
-    .badge-cold { background: rgba(0, 230, 118, 0.15); color: var(--accent-green); }
-    .btn-publish {
-      width: 100%; background: var(--accent-green); color: #052e16; font-weight: 800;
-      border: none; padding: 12px; border-radius: 10px; font-size: 1rem; margin-top: 10px; cursor: pointer;
-    }
+    .animal-card { background: #0f172a; border: 1px solid var(--border-glow); border-radius: 8px; padding: 8px 4px; text-align: center; }
+    .animal-num { font-size: 1.15rem; font-weight: 800; color: var(--accent-green); }
+    .animal-name { font-size: 0.68rem; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .animal-tag { font-size: 0.6rem; color: var(--accent-orange); margin-top: 2px; }
+    .stat-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1e293b; font-size: 0.82rem; }
+    .badge { background: rgba(0,240,255,0.15); color: var(--accent-cyan); padding: 2px 6px; border-radius: 6px; font-size: 0.72rem; font-weight: bold; }
+    .btn-copy { width: 100%; background: var(--accent-green); color: #052e16; font-weight: 800; border: none; padding: 12px; border-radius: 10px; margin-top: 10px; }
+    .live-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .live-pill { background: #0f172a; border: 1px solid #2d3b55; border-radius: 8px; padding: 6px 10px; font-size: 0.75rem; white-space: nowrap; }
   </style>
 </head>
 <body>
-
   <div class="header-bar">
-    <div class="header-title">🤖 Bot Pronósticos Pro - Panel</div>
+    <div class="header-title">🤖 Bot Pronósticos Pro - En Vivo</div>
     <div class="controls">
-      <select id="selectLoteria">
+      <select id="selectLoteria" onchange="alCambiarLoteria()">
         <option value="lotto">Lotto Activo (00-36)</option>
         <option value="granjita">La Granjita (00-36)</option>
         <option value="guacharo">Guácharo Activo (00-75)</option>
       </select>
-      <input type="number" id="inputCierre" placeholder="Cierre ayer (ej. 45)" min="0" max="75">
-      <button class="btn-calc" onclick="ejecutarCalculo()">⚡ Calcular Pronósticos del Día</button>
+      <input type="number" id="inputCierre" placeholder="Último salido" min="0" max="75">
+      <button class="btn-calc" onclick="cargarDatosEnVivo()">🔄 Actualizar Resultados y Pronóstico</button>
     </div>
   </div>
-
   <div class="section-box">
-    <div class="section-title">
-      <span>🎯 TOP 5 SELECCIONES DEL DÍA</span>
-      <span id="lblLoteria" style="color: var(--text-muted);">Lotto Activo</span>
-    </div>
+    <div class="section-title"><span>📡 SALIERON HOY (EN VIVO)</span><span id="lblHoraAct" style="color:var(--text-muted)">--</span></div>
+    <div class="live-strip" id="tiraEnVivo">Cargando sorteos...</div>
+  </div>
+  <div class="section-box">
+    <div class="section-title"><span>🎯 PRÓXIMO SORTEO (TOP 5)</span><span id="lblLoteria">Lotto Activo</span></div>
     <div class="top5-grid" id="gridTop5"></div>
-    <button class="btn-publish" onclick="publicarPronosticos()">🚀 Publicar en Vivo (Firestore)</button>
+    <button class="btn-copy" onclick="copiarPronostico()">📋 Copiar Pronóstico para WhatsApp</button>
   </div>
-
   <div class="grid-2col">
-    <div class="section-box">
-      <div class="section-title">🧲 Jales del Cierre</div>
-      <div id="listaJales"></div>
-    </div>
-    <div class="section-box">
-      <div class="section-title">🔗 Parejas / Tripletas</div>
-      <div id="listaParejas"></div>
-    </div>
+    <div class="section-box"><div class="section-title">🧲 Jales del Último</div><div id="listaJales"></div></div>
+    <div class="section-box"><div class="section-title">🔗 Parejas del Día</div><div id="listaParejas"></div></div>
   </div>
-
   <div class="grid-2col">
-    <div class="section-box">
-      <div class="section-title">🔥 Más Calientes</div>
-      <div id="listaCalientes"></div>
-    </div>
-    <div class="section-box">
-      <div class="section-title">❄️ Más Atrasados</div>
-      <div id="listaAtrasados"></div>
-    </div>
+    <div class="section-box"><div class="section-title">🔥 Más Calientes</div><div id="listaCalientes"></div></div>
+    <div class="section-box"><div class="section-title">❄️ Más Atrasados</div><div id="listaAtrasados"></div></div>
   </div>
-
-  <script>
+    <script>
     const ANIMALES = {
-      0: "Delfín", 1: "Carnero", 2: "Toro", 3: "Ciempiés", 4: "Alacrán", 5: "León",
-      6: "Rana", 7: "Perico", 8: "Ratón", 9: "Águila", 10: "Tigre", 11: "Gato",
-      12: "Caballo", 13: "Mono", 14: "Paloma", 15: "Zorro", 16: "Oso", 17: "Pavo",
-      18: "Burro", 19: "Chivo", 20: "Cochino", 21: "Gallo", 22: "Camello", 23: "Cebra",
-      24: "Iguana", 25: "Gallina", 26: "Vaca", 27: "Perro", 28: "Zamuro", 29: "Elefante",
-      30: "Caimán", 31: "Lapa", 32: "Ardilla", 33: "Pescado", 34: "Venado", 35: "Jirafa",
-      36: "Culebra", 37: "Tortuga", 38: "Búfalo", 39: "Lechuza", 40: "Avispa", 41: "Canguro",
-      42: "Tucán", 43: "Mariposa", 44: "Chigüire", 45: "Garza", 46: "Puma", 47: "Pavo Real",
-      48: "Puercoespín", 49: "Pereza", 50: "Canario", 51: "Pelícano", 52: "Pulpo", 53: "Caracol",
-      54: "Grillo", 55: "Oso Hormiguero", 56: "Tiburón", 57: "Pato", 58: "Hormiga", 59: "Pantera",
-      60: "Camaleón", 61: "Panda", 62: "Cachicamo", 63: "Cangrejo", 64: "Gavilán", 65: "Araña",
-      66: "Lobo", 67: "Avestruz", 68: "Jaguar", 69: "Conejo", 70: "Bisonte", 71: "Guacamaya",
-      72: "Gorila", 73: "Hipopótamo", 74: "Turpial", 75: "Guácharo"
+      0:"Delfín",1:"Carnero",2:"Toro",3:"Ciempiés",4:"Alacrán",5:"León",6:"Rana",7:"Perico",8:"Ratón",9:"Águila",
+      10:"Tigre",11:"Gato",12:"Caballo",13:"Mono",14:"Paloma",15:"Zorro",16:"Oso",17:"Pavo",18:"Burro",19:"Chivo",
+      20:"Cochino",21:"Gallo",22:"Camello",23:"Cebra",24:"Iguana",25:"Gallina",26:"Vaca",27:"Perro",28:"Zamuro",29:"Elefante",
+      30:"Caimán",31:"Lapa",32:"Ardilla",33:"Pescado",34:"Venado",35:"Jirafa",36:"Culebra",37:"Tortuga",38:"Búfalo",39:"Lechuza",
+      40:"Avispa",41:"Canguro",42:"Tucán",43:"Mariposa",44:"Chigüire",45:"Garza",46:"Puma",47:"Pavo Real",48:"Puercoespín",49:"Pereza",
+      50:"Canario",51:"Pelícano",52:"Pulpo",53:"Caracol",54:"Grillo",55:"Oso Hormiguero",56:"Tiburón",57:"Pato",58:"Hormiga",59:"Pantera",
+      60:"Camaleón",61:"Panda",62:"Cachicamo",63:"Cangrejo",64:"Gavilán",65:"Araña",66:"Lobo",67:"Avestruz",68:"Jaguar",69:"Conejo",
+      70:"Bisonte",71:"Guacamaya",72:"Gorila",73:"Hipopótamo",74:"Turpial",75:"Guácharo"
     };
 
-    let historialFirestore = [
-      { fecha: "2026-12-14", numero: 45, loteria: "guacharo" },
-      { fecha: "2026-12-14", numero: 12, loteria: "guacharo" },
-      { fecha: "2026-12-15", numero: 45, loteria: "guacharo" },
-      { fecha: "2026-12-15", numero: 75, loteria: "guacharo" },
-      { fecha: "2026-12-15", numero: 10, loteria: "lotto" },
-      { fecha: "2026-12-15", numero: 21, loteria: "lotto" }
-    ];
+    let historial = [], top5Actual = [];
+    const fmt = n => n === 0 ? "00" : (n < 10 ? "0" + n : String(n));
 
-    let seleccionActualTop5 = [];
+    async function cargarDatosEnVivo() {
+      try {
+        const res = await fetch("resultados.json?t=" + Date.now());
+        historial = await res.json();
+      } catch (e) { historial = []; }
+      alCambiarLoteria();
+    }
 
-    function formatearNum(n) {
-      return n === 0 ? "00" : (n < 10 ? "0" + n : String(n));
+    function alCambiarLoteria() {
+      const lot = document.getElementById("selectLoteria").value;
+      const datos = historial.filter(r => r.loteria === lot);
+      if (datos.length > 0) {
+        document.getElementById("inputCierre").value = datos[datos.length - 1].numero;
+      }
+      ejecutarCalculo();
     }
 
     function ejecutarCalculo() {
-      const loteria = document.getElementById("selectLoteria").value;
+      const lot = document.getElementById("selectLoteria").value;
       const cierreVal = document.getElementById("inputCierre").value;
       const cierre = cierreVal !== "" ? Number(cierreVal) : null;
-      const maxNum = loteria === "guacharo" ? 75 : 36;
+      const maxNum = lot === "guacharo" ? 75 : 36;
+      document.getElementById("lblLoteria").innerText = lot === "lotto" ? "Lotto Activo" : (lot === "granjita" ? "La Granjita" : "Guácharo Activo");
 
-      document.getElementById("lblLoteria").innerText =
-        loteria === "lotto" ? "Lotto Activo" : (loteria === "granjita" ? "La Granjita" : "Guácharo Activo");
+      const datos = historial.filter(r => r.loteria === lot);
+      const hoy = new Date().toISOString().split("T")[0];
+      const salieronHoy = datos.filter(r => r.fecha === hoy);
+      const setHoy = new Set(salieronHoy.map(r => Number(r.numero)));
 
-      const datos = historialFirestore.filter(r => r.loteria === loteria);
+      document.getElementById("tiraEnVivo").innerHTML = salieronHoy.length ? salieronHoy.map(s =>
+        `<div class="live-pill"><b>${s.hora || ""}</b> → <span style="color:#00e676">${fmt(s.numero)} ${ANIMALES[s.numero]}</span></div>`
+      ).join("") : "Sin sorteos registrados hoy aún";
 
       const stats = {};
-      for (let i = 0; i <= maxNum; i++) {
-        stats[i] = { num: i, conteo: 0, ultimoIdx: -1 };
-      }
-      datos.forEach((r, idx) => {
-        const n = Number(r.numero);
-        if (stats[n]) { stats[n].conteo++; stats[n].ultimoIdx = idx; }
-      });
+      for (let i = 0; i <= maxNum; i++) stats[i] = { num: i, conteo: 0, ultimoIdx: -1 };
+      datos.forEach((r, idx) => { const n = Number(r.numero); if (stats[n]) { stats[n].conteo++; stats[n].ultimoIdx = idx; } });
 
-      const listaStats = Object.values(stats).map(s => ({
-        ...s,
-        atraso: s.ultimoIdx === -1 ? datos.length : (datos.length - 1 - s.ultimoIdx)
-      }));
-
+      const listaStats = Object.values(stats).map(s => ({ ...s, atraso: s.ultimoIdx === -1 ? datos.length : (datos.length - 1 - s.ultimoIdx) }));
       const jales = {};
       if (cierre !== null) {
         for (let i = 0; i < datos.length - 1; i++) {
-          if (Number(datos[i].numero) === cierre) {
-            const sig = Number(datos[i + 1].numero);
-            jales[sig] = (jales[sig] || 0) + 1;
-          }
+          if (Number(datos[i].numero) === cierre) { const sig = Number(datos[i + 1].numero); jales[sig] = (jales[sig] || 0) + 1; }
         }
-        const suma10 = (cierre + 10) % (maxNum + 1);
-        const resta10 = (cierre - 10 + (maxNum + 1)) % (maxNum + 1);
-        jales[suma10] = (jales[suma10] || 0) + 1;
-        jales[resta10] = (jales[resta10] || 0) + 1;
+        jales[(cierre + 10) % (maxNum + 1)] = (jales[(cierre + 10) % (maxNum + 1)] || 0) + 1;
+        jales[(cierre - 10 + maxNum + 1) % (maxNum + 1)] = (jales[(cierre - 10 + maxNum + 1) % (maxNum + 1)] || 0) + 1;
       }
 
-      const porDia = {};
-      datos.forEach(r => {
-        if (!porDia[r.fecha]) porDia[r.fecha] = [];
-        porDia[r.fecha].push(Number(r.numero));
-      });
-      const parejas = {};
-      Object.values(porDia).forEach(arr => {
-        const unicos = [...new Set(arr)];
-        for (let i = 0; i < unicos.length; i++) {
-          for (let j = i + 1; j < unicos.length; j++) {
-            const key = [unicos[i], unicos[j]].sort((a, b) => a - b).join("-");
-            parejas[key] = (parejas[key] || 0) + 1;
-          }
-        }
-      });
-
-      const topCalientes = [...listaStats].sort((a, b) => b.conteo - a.conteo).slice(0, 4);
-      const topAtrasados = [...listaStats].sort((a, b) => b.atraso - a.atraso).slice(0, 4);
-      const topJales = Object.entries(jales).sort((a, b) => b[1] - a[1]).slice(0, 4);
-      const topParejas = Object.entries(parejas).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const topCal = [...listaStats].sort((a, b) => b.conteo - a.conteo).slice(0, 5);
+      const topAtr = [...listaStats].sort((a, b) => b.atraso - a.atraso).slice(0, 5);
+      const topJal = Object.entries(jales).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
       const candidatos = [
-        ...topJales.map(j => ({ num: Number(j[0]), motivo: "Jale Cierre" })),
-        ...topCalientes.map(c => ({ num: c.num, motivo: "Caliente" })),
-        ...topAtrasados.map(a => ({ num: a.num, motivo: "Atrasado" }))
+        ...topJal.map(j => ({ num: Number(j[0]), motivo: "Jale" })),
+        ...topCal.map(c => ({ num: c.num, motivo: "Caliente" })),
+        ...topAtr.map(a => ({ num: a.num, motivo: "Atrasado" }))
       ];
 
-      seleccionActualTop5 = [];
+      top5Actual = [];
       const usados = new Set();
       for (const item of candidatos) {
-        if (!usados.has(item.num) && seleccionActualTop5.length < 5) {
-          usados.add(item.num);
-          seleccionActualTop5.push(item);
+        if (!usados.has(item.num) && !setHoy.has(item.num) && top5Actual.length < 5) {
+          usados.add(item.num); top5Actual.push(item);
         }
       }
 
-      renderizarDashboard(seleccionActualTop5, topJales, topParejas, topCalientes, topAtrasados);
+      document.getElementById("gridTop5").innerHTML = top5Actual.map(i =>
+        `<div class="animal-card"><div class="animal-num">${fmt(i.num)}</div><div class="animal-name">${ANIMALES[i.num]}</div><div class="animal-tag">${i.motivo}</div></div>`
+      ).join("");
+      document.getElementById("listaJales").innerHTML = topJal.slice(0,4).map(([n, c]) => `<div class="stat-row"><span><b>${fmt(Number(n))}</b> ${ANIMALES[n]}</span><span class="badge">${c}x</span></div>`).join("") || "--";
+      document.getElementById("listaCalientes").innerHTML = topCal.slice(0,4).map(c => `<div class="stat-row"><span><b>${fmt(c.num)}</b> ${ANIMALES[c.num]}</span><span class="badge">${c.conteo}</span></div>`).join("");
+      document.getElementById("listaAtrasados").innerHTML = topAtr.slice(0,4).map(a => `<div class="stat-row"><span><b>${fmt(a.num)}</b> ${ANIMALES[a.num]}</span><span class="badge">${a.atraso}</span></div>`).join("");
     }
 
-    function renderizarDashboard(top5, jales, parejas, calientes, atrasados) {
-      document.getElementById("gridTop5").innerHTML = top5.map(item =>
-        `<div class="animal-card"><div class="animal-num">${formatearNum(item.num)}</div><div class="animal-name">${ANIMALES[item.num] || ""}</div><div class="animal-tag">${item.motivo}</div></div>`
-      ).join("");
-      document.getElementById("listaJales").innerHTML = jales.length ? jales.map(([n, cnt]) =>
-        `<div class="stat-row"><span><b>${formatearNum(Number(n))}</b> ${ANIMALES[n]}</span><span class="badge">${cnt}x</span></div>`
-      ).join("") : "Ingresa cierre de ayer";
-
-      document.getElementById("listaParejas").innerHTML = parejas.length ? parejas.map(([par, cnt]) => {
-        const [a, b] = par.split("-").map(Number);
-        return `<div class="stat-row"><span><b>${formatearNum(a)}-${formatearNum(b)}</b></span><span class="badge">${cnt} días</span></div>`;
-      }).join("") : "Sin historial suficiente";
-
-      document.getElementById("listaCalientes").innerHTML = calientes.map(c =>
-        `<div class="stat-row"><span><b>${formatearNum(c.num)}</b> ${ANIMALES[c.num]}</span><span class="badge badge-hot">${c.conteo} sal.</span></div>`
-      ).join("");
-
-      document.getElementById("listaAtrasados").innerHTML = atrasados.map(a =>
-        `<div class="stat-row"><span><b>${formatearNum(a.num)}</b> ${ANIMALES[a.num]}</span><span class="badge badge-cold">${a.atraso} sort.</span></div>`
-      ).join("");
+    function copiarPronostico() {
+      const lot = document.getElementById("lblLoteria").innerText;
+      const txt = `🎯 *PRÓXIMO SORTEO ${lot.toUpperCase()}*\n\n` + top5Actual.map(i => `✅ *${fmt(i.num)} - ${ANIMALES[i.num]}* (${i.motivo})`).join("\n");
+      navigator.clipboard.writeText(txt);
+      alert("📋 Pronóstico copiado:\n\n" + txt);
     }
 
-    function publicarPronosticos() {
-      const loteria = document.getElementById("selectLoteria").value;
-      console.log("Publicando en Firestore:", { loteria, pronosticos: seleccionActualTop5 });
-      alert("Top 5 de " + loteria.toUpperCase() + " listo para guardar en Firestore.");
-    }
-
-    ejecutarCalculo();
+    cargarDatosEnVivo();
   </script>
 </body>
 </html>
-
