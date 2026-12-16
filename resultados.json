@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "fecha": "2026-12-16",
+    "hora": "08:00 AM",
+    "numero": 29,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "09:00 AM",
+    "numero": 5,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "10:00 AM",
+    "numero": 22,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "11:00 AM",
+    "numero": 26,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "12:00 PM",
+    "numero": 14,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "08:00 AM",
+    "numero": 21,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "09:00 AM",
+    "numero": 36,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "10:00 AM",
+    "numero": 7,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "11:00 AM",
+    "numero": 32,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "12:00 PM",
+    "numero": 30,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "08:00 AM",
+    "numero": 18,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "09:00 AM",
+    "numero": 31,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "10:00 AM",
+    "numero": 48,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "11:00 AM",
+    "numero": 64,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-16",
+    "hora": "12:00 PM",
+    "numero": 21,
+    "loteria": "guacharo"
+  }
+]
