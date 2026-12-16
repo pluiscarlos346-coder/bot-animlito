@@ -6,9 +6,7 @@ import requests
 from bs4 import BeautifulSoup
 
 ARCHIVO_JSON = "resultados.json"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-
-# Hora actual de Venezuela (UTC-4)
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 vzla_tz = timezone(timedelta(hours=-4))
 hoy = datetime.now(vzla_tz).strftime("%Y-%m-%d")
 
@@ -19,16 +17,14 @@ else:
     historial = []
 
 def extraer_loteriadehoy():
-    url = "https://www.loteriadehoy.com/animalitos/resultados/"
+    url = "https://loteriadehoy.com"
     resp = requests.get(url, headers=HEADERS, timeout=20)
     soup = BeautifulSoup(resp.text, "html.parser")
-    texto = soup.get_text("\n", strip=True)
-    lineas = [l.strip() for l in texto.split("\n") if l.strip()]
-
+    lineas = [l.strip() for l in soup.get_text("\n", strip=True).split("\n") if l.strip()]
     nuevos = []
     loteria_actual = None
 
-        for i, linea in enumerate(lineas):
+    for i, linea in enumerate(lineas):
         low = linea.lower()
         if "lotto activo" in low and "rd" not in low:
             loteria_actual = "lotto"
@@ -43,11 +39,10 @@ def extraer_loteriadehoy():
             m_num = re.match(r"^(00|[0-7]?\d)\s+[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$", linea)
             if m_num and i + 1 < len(lineas):
                 num_val = int(m_num.group(1))
-                # Evita que entren números > 36 en Lotto Activo o La Granjita
                 if loteria_actual in ["lotto", "granjita"] and num_val > 36:
                     continue
                 m_hora = re.search(r"(\d{1,2}:\d{2}\s*[AP]M)", lineas[i + 1], re.I)
-                                if m_hora:
+                if m_hora:
                     nuevos.append({
                         "fecha": hoy,
                         "hora": m_hora.group(1).upper(),
@@ -64,11 +59,9 @@ try:
         if clave not in claves:
             historial.append(item)
             claves.add(clave)
-
-    historial = historial[-500:]
     with open(ARCHIVO_JSON, "w", encoding="utf-8") as f:
-        json.dump(historial, f, ensure_ascii=False, indent=2)
-    print(f"Extraídos hoy: {len(resultados_hoy)} | Total historial: {len(historial)}")
+        json.dump(historial[-500:], f, ensure_ascii=False, indent=2)
+    print("OK:", len(resultados_hoy))
 except Exception as e:
     print("Error:", e)
-    
+            
