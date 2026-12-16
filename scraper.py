@@ -32,7 +32,7 @@ def extraer_loteriadehoy():
             loteria_actual = "granjita"
         elif ("guacharo activo" in low or "guácharo activo" in low) and "guacharito" not in low:
             loteria_actual = "guacharo"
-        elif any(x in low for x in ["guacharito", "selva plus", "lotto rey", "ruleta", "trio", "condor", "gran animalito", "cazaloton"]):
+        elif "resultados" in low:
             loteria_actual = None
 
         if loteria_actual:
@@ -41,7 +41,7 @@ def extraer_loteriadehoy():
                 num_val = int(m_num.group(1))
                 if loteria_actual in ["lotto", "granjita"] and num_val > 36:
                     continue
-                m_hora = re.search(r"(\d{1,2}:\d{2}\s*[AP]M)", lineas[i + 1], re.I)
+                m_hora = re.search(r"(\d{1,2}:00\s*[AP]M)", lineas[i + 1], re.I)
                 if m_hora:
                     nuevos.append({
                         "fecha": hoy,
