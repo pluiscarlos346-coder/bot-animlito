@@ -28,28 +28,33 @@ def extraer_loteriadehoy():
     nuevos = []
     loteria_actual = None
 
-    for i, linea in enumerate(lineas):
+        for i, linea in enumerate(lineas):
         low = linea.lower()
-        if "resultados lotto activo" in low or low == "lotto activo":
+        if "lotto activo" in low and "rd" not in low:
             loteria_actual = "lotto"
-        elif "resultados la granjita" in low or low == "la granjita":
+        elif "la granjita" in low:
             loteria_actual = "granjita"
-        elif "resultados guacharo activo" in low or "guácharo activo" in low:
+        elif ("guacharo activo" in low or "guácharo activo" in low) and "guacharito" not in low:
             loteria_actual = "guacharo"
-        elif "resultados " in low and not any(x in low for x in ["lotto activo", "la granjita", "guacharo"]):
+        elif any(x in low for x in ["guacharito", "selva plus", "lotto rey", "ruleta", "trio", "condor", "gran animalito", "cazaloton"]):
             loteria_actual = None
 
         if loteria_actual:
-            # Busca formato "29 Elefante" seguido de hora "08:00 AM"
             m_num = re.match(r"^(00|[0-7]?\d)\s+[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$", linea)
             if m_num and i + 1 < len(lineas):
+                num_val = int(m_num.group(1))
+                # Evita que entren números > 36 en Lotto Activo o La Granjita
+                if loteria_actual in ["lotto", "granjita"] and num_val > 36:
+                    continue
                 m_hora = re.search(r"(\d{1,2}:\d{2}\s*[AP]M)", lineas[i + 1], re.I)
                 if m_hora:
                     nuevos.append({
                         "fecha": hoy,
                         "hora": m_hora.group(1).upper(),
-                        "numero": int(m_num.group(1)),
+                        "numero": num_val,
                         "loteria": loteria_actual
+                    })
+
                     })
     return nuevos
 
