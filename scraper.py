@@ -17,7 +17,8 @@ else:
     historial = []
 
 def extraer_loteriadehoy():
-    url = "https://loteriadehoy.com"
+    url = "https://loteriadehoy.com" + "/animalitos/resultados/"
+    
     resp = requests.get(url, headers=HEADERS, timeout=20)
     soup = BeautifulSoup(resp.text, "html.parser")
     lineas = [l.strip() for l in soup.get_text("\n", strip=True).split("\n") if l.strip()]
