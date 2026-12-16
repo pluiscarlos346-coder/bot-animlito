@@ -6,19 +6,21 @@ import requests
 from bs4 import BeautifulSoup
 
 ARCHIVO_JSON = "resultados.json"
-HEADERS = {"User-Agent": "Mozilla/5.0"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 vzla_tz = timezone(timedelta(hours=-4))
 hoy = datetime.now(vzla_tz).strftime("%Y-%m-%d")
 
 if os.path.exists(ARCHIVO_JSON):
-    with open(ARCHIVO_JSON, "r", encoding="utf-8") as f:
-        historial = json.load(f)
+    try:
+        with open(ARCHIVO_JSON, "r", encoding="utf-8") as f:
+            historial = json.load(f)
+    except Exception:
+        historial = []
 else:
     historial = []
 
-def extraer_loteriadehoy():
+def extraer_resultados():
     url = "https://loteriadehoy.com" + "/animalitos/resultados/"
-    
     resp = requests.get(url, headers=HEADERS, timeout=20)
     soup = BeautifulSoup(resp.text, "html.parser")
     lineas = [l.strip() for l in soup.get_text("\n", strip=True).split("\n") if l.strip()]
@@ -53,7 +55,7 @@ def extraer_loteriadehoy():
     return nuevos
 
 try:
-    resultados_hoy = extraer_loteriadehoy()
+    resultados_hoy = extraer_resultados()
     claves = {(r["fecha"], r["loteria"], r.get("hora", "")) for r in historial}
     for item in resultados_hoy:
         clave = (item["fecha"], item["loteria"], item["hora"])
@@ -62,7 +64,6 @@ try:
             claves.add(clave)
     with open(ARCHIVO_JSON, "w", encoding="utf-8") as f:
         json.dump(historial[-500:], f, ensure_ascii=False, indent=2)
-    print("OK:", len(resultados_hoy))
+    print(f"Extraidos hoy: {len(resultados_hoy)} | Total: {len(historial)}")
 except Exception as e:
     print("Error:", e)
-            
