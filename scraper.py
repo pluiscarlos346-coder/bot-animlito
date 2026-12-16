@@ -47,14 +47,12 @@ def extraer_loteriadehoy():
                 if loteria_actual in ["lotto", "granjita"] and num_val > 36:
                     continue
                 m_hora = re.search(r"(\d{1,2}:\d{2}\s*[AP]M)", lineas[i + 1], re.I)
-                if m_hora:
+                                if m_hora:
                     nuevos.append({
                         "fecha": hoy,
                         "hora": m_hora.group(1).upper(),
                         "numero": num_val,
                         "loteria": loteria_actual
-                    })
-
                     })
     return nuevos
 
