@@ -1762,5 +1762,59 @@
     "hora": "09:00 AM",
     "numero": 10,
     "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "10:00 AM",
+    "numero": 16,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "11:00 AM",
+    "numero": 3,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "12:00 PM",
+    "numero": 0,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "10:00 AM",
+    "numero": 22,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "11:00 AM",
+    "numero": 36,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "12:00 PM",
+    "numero": 11,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "10:00 AM",
+    "numero": 67,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "11:00 AM",
+    "numero": 3,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-24",
+    "hora": "12:00 PM",
+    "numero": 72,
+    "loteria": "guacharo"
   }
 ]
