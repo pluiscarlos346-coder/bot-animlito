@@ -2182,5 +2182,23 @@
     "hora": "09:00 AM",
     "numero": 74,
     "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-27",
+    "hora": "10:00 AM",
+    "numero": 15,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-27",
+    "hora": "10:00 AM",
+    "numero": 5,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-27",
+    "hora": "10:00 AM",
+    "numero": 53,
+    "loteria": "guacharo"
   }
 ]
