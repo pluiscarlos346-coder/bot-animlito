@@ -1,78 +1,6 @@
 [
   {
     "fecha": "2026-12-16",
-    "hora": "03:00 PM",
-    "numero": 34,
-    "loteria": "guacharo"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "04:00 PM",
-    "numero": 15,
-    "loteria": "lotto"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "04:00 PM",
-    "numero": 34,
-    "loteria": "granjita"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "04:00 PM",
-    "numero": 27,
-    "loteria": "guacharo"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "05:00 PM",
-    "numero": 11,
-    "loteria": "lotto"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "05:00 PM",
-    "numero": 23,
-    "loteria": "granjita"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "05:00 PM",
-    "numero": 6,
-    "loteria": "guacharo"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "06:00 PM",
-    "numero": 26,
-    "loteria": "lotto"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "06:00 PM",
-    "numero": 21,
-    "loteria": "granjita"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "06:00 PM",
-    "numero": 5,
-    "loteria": "guacharo"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "07:00 PM",
-    "numero": 27,
-    "loteria": "lotto"
-  },
-  {
-    "fecha": "2026-12-16",
-    "hora": "07:00 PM",
-    "numero": 18,
-    "loteria": "granjita"
-  },
-  {
-    "fecha": "2026-12-16",
     "hora": "07:00 PM",
     "numero": 58,
     "loteria": "guacharo"
@@ -2997,6 +2925,78 @@
     "fecha": "2026-12-31",
     "hora": "03:00 PM",
     "numero": 21,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "04:00 PM",
+    "numero": 36,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "05:00 PM",
+    "numero": 29,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "06:00 PM",
+    "numero": 18,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "07:00 PM",
+    "numero": 3,
+    "loteria": "lotto"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "04:00 PM",
+    "numero": 9,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "05:00 PM",
+    "numero": 36,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "06:00 PM",
+    "numero": 12,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "07:00 PM",
+    "numero": 32,
+    "loteria": "granjita"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "04:00 PM",
+    "numero": 23,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "05:00 PM",
+    "numero": 41,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "06:00 PM",
+    "numero": 36,
+    "loteria": "guacharo"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "07:00 PM",
+    "numero": 53,
     "loteria": "guacharo"
   }
 ]
